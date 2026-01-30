@@ -1,0 +1,23 @@
+# mapper
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.example.board.vo  # 본인의 VO 패키지 경로로 수정 필수
+  configuration:
+    map-underscore-to-camel-case: true
+    call-setters-on-nulls: true
+
+logging:
+  level:
+    com.example.board.mapper: debug # 본인의 Mapper 패키지 경로로 수정 필수
+
+spring:
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: jdbc:oracle:thin:@localhost:1521/XEPDB1   # PDB 이름
+    username: kjh                               # 스키마(유저) 이름
+    password: wlgns12!@#
+
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.board.mapper.BoardMapper">
+    <select id="selectBoardList" resultType="Board">
+        SELECT
+            board_id boardId,
+            title,
+            writer,
+            view_cnt viewCnt,
+            created_at createdAt
+        FROM
+            board
+        <![CDATA[
+        where
+            ROWNUM <= 10
+        ]]>
+        ORDER BY
+            created_at asc
+    </select>
+</mapper>
