@@ -3,20 +3,63 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.example.board.mapper.BoardMapper">
-    <select id="selectBoardList" resultType="Board">
+    <!-- 게시글 삭제하기 -->
+    <delete id="deleteBoard" parameterType="int">
+        DELETE FROM board WHERE board_id = #{boardId}
+    </delete>
+
+    <!-- 게시글 수정하기 -->
+    <update id="updateBoard" parameterType="map">
+        UPDATE board
+        SET title = #{title}, content = #{content}, writer = #{writer}, updated_at = SYSDATE
+        WHERE board_id = #{boardId}
+    </update>
+
+    <!-- 게시글 작성하기 -->
+    <insert id="writeBoard" parameterType="map">
+        INSERT INTO board (board_id, title, content, writer, created_at)
+        VALUES (board_seq.NEXTVAL, #{title}, #{content}, #{writer}, SYSDATE)
+    </insert>
+
+    <!-- 게시글 상세보기 -->
+    <select id="selectBoardDetail" parameterType="int" resultType="Board">
         SELECT
-            board_id boardId,
-            title,
-            writer,
-            view_cnt viewCnt,
-            created_at createdAt
+            *
         FROM
             board
-        <![CDATA[
-        where
-            ROWNUM <= 10
-        ]]>
-        ORDER BY
-            created_at asc
+        WHERE
+            board_id = ${boardId}
+    </select>
+
+    <!-- 게시글 목록 -->
+    <select id="selectBoardList" resultType="Board">
+        SELECT
+            *
+        FROM
+            (
+            SELECT a.*, ROWNUM rnum
+            FROM (
+                SELECT
+                    board_id boardId,
+                    title,
+                    writer,
+                    view_cnt viewCnt,
+                    created_at createdAt
+                FROM
+                    board
+                ORDER BY
+                    created_at DESC
+                 ) a
+             <![CDATA[ where ROWNUM <= ${endRow} ]]>
+            )
+        WHERE rnum >= ${startRow}
+    </select>
+
+    <!-- 게시글 총 개수 -->
+    <select id="selectBoardCount" resultType="int">
+        SELECT
+            COUNT(*)
+        FROM
+            board
     </select>
 </mapper>
